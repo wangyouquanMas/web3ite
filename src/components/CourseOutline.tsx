@@ -292,8 +292,8 @@ const CourseOutline: React.FC = () => {
       <div className="section-transition-top"></div>
       
       <div className="section-header text-center">
-        <h2>项目实战路线图</h2>
-        <p>思维导图中每一个路径，都是一个视频知识点</p>
+        <h2>项目就业路线图</h2>
+        <p>查看项目学完之后可以找哪些工作方向</p>
       </div>
 
       {/* Interactive Mindmap Section */}

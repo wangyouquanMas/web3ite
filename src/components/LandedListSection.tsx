@@ -85,6 +85,18 @@ const screenshots: ScreenshotItem[] = [
     alt: '学员成果截图',
     description: '前数据分析岗，现隐私链开发',
   },
+  {
+    id: 13,
+    imageUrl: '/landed-screenshots/image13.png?v=2',
+    alt: '后端转链上数据分析的学员聊天截图',
+    description: '后端转链上数据分析',
+  },
+  {
+    id: 14,
+    imageUrl: '/landed-screenshots/image14.jpg',
+    alt: 'Web3 数据解析岗学员通过面试的聊天截图',
+    description: 'Web3 数据解析岗',
+  },
 ];
 
 const LandedListSection: React.FC = () => {
