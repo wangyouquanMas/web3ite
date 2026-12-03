@@ -67,7 +67,6 @@ const CourseSchedule: React.FC = () => {
         '预测市场：1,999 元',
         '交付所选专项的录播、配套代码、练习与答案解析',
         '具体链版本与章节以对应课程目录为准',
-        '付费社群 1 年使用权，可查阅常见问题与交流',
       ],
     },
     {
@@ -82,7 +81,6 @@ const CourseSchedule: React.FC = () => {
         '以上四个项目对应所选方向的录播内容',
         '配套代码、课后练习与答案解析',
         '按课程目录自主安排学习进度，录播可反复观看',
-        '付费社群 1 年使用权，可查阅常见问题与交流',
       ],
     },
     {
@@ -97,7 +95,6 @@ const CourseSchedule: React.FC = () => {
         '以上四个项目的 Solana 与 EVM 对应录播内容',
         '配套代码、课后练习与答案解析',
         '按课程目录自主安排学习进度，录播可反复观看',
-        '付费社群 1 年使用权，可查阅常见问题与交流',
       ],
     },
     {
@@ -163,11 +160,6 @@ const CourseSchedule: React.FC = () => {
           <h2>课程与咨询服务</h2>
           <p>录播专项 · 单方向录播 · 双方向录播 · 录播 + 直播小班，<strong className="fee-note-highlight">按需选择学习与服务</strong></p>
         </div>
-        <p className="fee-pricing-policy">
-          为了给大家提供更高性价比的内容体验，同时为了打击盗版，所有付费用户<strong>可免费进入付费社群</strong>，享 <strong>1 年</strong>权益
-          <span className="fee-note-highlight">（现价 999）</span>。
-        </p>
-
         <aside className="fee-authenticity-notice" role="note">
           <p>
             现在市面上看到卖聚合器相关课程的，基本都是盗版我资料流出去的。
