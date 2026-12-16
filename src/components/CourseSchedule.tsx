@@ -28,6 +28,18 @@ const PILLAR_COPY: readonly [string, string, string, string, string] = [
   '智能合约审计',
 ];
 
+const accelerationBenefits = [
+  <a
+    key="trading-acceleration"
+    className="price-highlight-text price-feature-link"
+    href="?course=tx-acceleration#course-detail"
+    aria-label="查看交易加速课程课表"
+  >
+    交易加速课程
+  </a>,
+  <span key="future-courses" className="price-highlight-text">后续所有新课程免费学习</span>,
+];
+
 const CourseSchedule: React.FC = () => {
   const [showWechatModal, setShowWechatModal] = useState(false);
 
@@ -109,6 +121,7 @@ const CourseSchedule: React.FC = () => {
       pillars: [true, true, true, true, false],
       features: [
         '包含双方向录播套餐的全部课程、代码与练习',
+        ...accelerationBenefits,
         '随时购买；购买后 1 年内每周末答疑',
         '直播提供回放；具体时段提前在班级群公布',
         '助教负责日常基础问题；复杂问题汇总后进入直播答疑',
@@ -135,6 +148,7 @@ const CourseSchedule: React.FC = () => {
       pillars: [true, true, true, true, true],
       features: [
         <span key="one-to-one-wallet" className="price-highlight-text">Wallet 钱包完整课程</span>,
+        ...accelerationBenefits,
         '1V1 直播带练 + 作业批改',
         '简历修改 + 求职指导',
         '模拟面试 + 面经复盘',

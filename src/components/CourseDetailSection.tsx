@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import AccelerationSchedule from './AccelerationSchedule';
 import './CourseDetailSection.css';
 // Import the WeChat QR code image
 import wechatQrImage from '../assets/images/wechat.jpg';
@@ -19,12 +20,27 @@ const CourseDetailSection: React.FC = () => {
   const [activeCourse, setActiveCourse] = useState(
     () => new URLSearchParams(window.location.search).get('course') || 'dex'
   );
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // The browser can try to follow a shared link before React mounts the catalog.
+  useEffect(() => {
+    if (window.location.hash === '#course-detail') {
+      const target = new URLSearchParams(window.location.search).has('course')
+        ? panelRef.current
+        : document.getElementById('course-detail');
+      target?.scrollIntoView();
+    }
+  }, []);
 
   const selectCourse = (id: string) => {
     setActiveCourse(id);
     const url = new URL(window.location.href);
     url.searchParams.set('course', id);
+    url.hash = 'course-detail';
     window.history.replaceState(window.history.state, '', url);
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      panelRef.current?.scrollIntoView();
+    }
   };
 
   const openWechatModal = () => {
@@ -1832,76 +1848,15 @@ const CourseDetailSection: React.FC = () => {
     },
   ];
 
-  const accelerationIcon = (
-    <svg className="course-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M14 2 4 14h7l-1 8 10-13h-7l1-7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  );
-
-  const accelerationChapters: CourseChapterCard[] = [
-    {
-      id: 1,
-      title: '交易加速原理',
-      level: 'L0',
-      duration: '7 节',
-      icon: accelerationIcon,
-      description: '从两笔转账的时间记录出发，区分 RPC 接收请求、交易进入区块和收款成功，画出同一签名的双发路径。',
-      topicsLeft: ['回包最快的转账何时上链', '同一笔已签交易发给两个入口', '按排班找到当班 Leader', '用 bundle ID 查询 Jito 交易包'],
-      topicsRight: ['质押加权接入、优先费与 Jito 小费', '超时后等待、重发或重新签名', '用落块时隙、成功率和费用验证效果'],
-    },
-    {
-      id: 2,
-      title: '接入与任务构造',
-      level: 'L1',
-      duration: '5 节',
-      icon: accelerationIcon,
-      description: '沿 Go 网关追踪一次请求从身份校验到入队的过程，用请求编号、任务编号和交易签名对齐各步记录。',
-      topicsLeft: ['用三个编号追踪一笔请求', '身份校验与入口限流', '重复请求和队列已满时如何处理'],
-      topicsRight: ['消息由哪个消费者接手', '怎样把小费装进交易包'],
-    },
-    {
-      id: 3,
-      title: '节点发现与交易投递',
-      level: 'L2',
-      duration: '4 节',
-      icon: accelerationIcon,
-      description: '准备可用节点清单，对比公开 RPC、自建验证者转发和地区直送。以香港经法兰克福转发到美东为例，找出可以省去的中转。',
-      topicsLeft: ['检测 RPC 健康度，选择并行投递入口', '用 getClusterNodes 发现验证者，核对身份和排班'],
-      topicsRight: ['Leader 轮换时复用 TPU 的 QUIC 连接', 'Jito 已受理交易包，回执丢失时怎样补查'],
-    },
-    {
-      id: 4,
-      title: '状态与链上监控',
-      level: 'L2',
-      duration: '3 节',
-      icon: accelerationIcon,
-      description: '把队列事件、交易包状态和链上签名放在一条时间线上，核对收款地址与金额，判断付款是否完成。',
-      topicsLeft: ['重复或乱序事件怎样只记一次账', '用交易签名核对交易包结果与实际到账'],
-      topicsRight: ['订阅断线后补回缺失的时隙和付款记录'],
-    },
-    {
-      id: 5,
-      title: '测量与综合实战',
-      level: 'L3',
-      duration: '2 节',
-      icon: accelerationIcon,
-      description: '给定一笔付款的发送日志和链上回执，整理投递时间线，核对余额，说明哪些结论能从记录中得到验证。',
-      topicsLeft: ['同槽并列时，怎样读测速排名和统计分母'],
-      topicsRight: ['全链路实战，查清一笔转账是否按时到账'],
-    },
-  ];
-
   type CourseTab = {
     id: string;
     tab: string;
     badge?: string;
     panelClass: string;
-    gridClass?: string;
     title: string;
     subtitle: React.ReactNode;
     valueProp: React.ReactNode;
-    chapters: CourseChapterCard[];
-  };
+  } & ({ chapters: CourseChapterCard[]; gridClass?: string } | { schedule: React.ReactNode });
 
   const courses: CourseTab[] = [
     {
@@ -1955,26 +1910,26 @@ const CourseDetailSection: React.FC = () => {
     },
     {
       id: 'tx-acceleration',
-      tab: '交易加速服务（Solana）',
+      tab: '交易加速（Solana）',
       badge: 'NEW',
-      panelClass: '',
-      gridClass: 'tx-acceleration-course-grid',
-      title: '交易加速服务（Solana）',
+      panelClass: 'tx-acceleration-course',
+      title: 'Solana 交易加速课程课表',
       subtitle: (
         <p>
-          钱包签好一笔转账后，怎样让它更早进入区块？跟着 Go 实现，比较
-          <span className="highlight"> RPC 多路转发、直送当班出块节点（Leader）和 Jito 交易包</span>。
+          钱包显示已提交，Jito 却提示交易包已丢弃。这笔兑换成功了吗？
+          跟着 Go 源码追踪 RPC、TPU 和 Jito 三条投递路径，用链上记录核对到账结果。
         </p>
       ),
       valueProp: (
         <p className="course-detail-value-prop">
-          5 个模块、21 节课。从发现可用节点到核对收款，用同一笔交易的签名和落块时隙验证加速效果。
+          <span>5 个模块 · 18 讲主课</span>
+          <span>21 个专题 · 4 期拓展</span>
           <a className="course-materials-link" href="https://web-production-b7326e11.up.railway.app/projects/tx-acceleration/docs/project-home/">
-            进入学员课程与实验
+            学员登录，查看讲义与实验
           </a>
         </p>
       ),
-      chapters: accelerationChapters,
+      schedule: <AccelerationSchedule />,
     },
     {
       id: 'evm-aggregator',
@@ -2213,6 +2168,8 @@ const CourseDetailSection: React.FC = () => {
               key={c.id}
               type="button"
               role="tab"
+              id={`course-tab-${c.id}`}
+              aria-controls="course-panel"
               aria-selected={active.id === c.id}
               className={`course-tab course-tab--${c.id} ${active.id === c.id ? 'active' : ''}`}
               onClick={() => selectCourse(c.id)}
@@ -2223,13 +2180,19 @@ const CourseDetailSection: React.FC = () => {
           ))}
         </div>
 
-        <div className={`course-panel ${active.panelClass}`} role="tabpanel">
+        <div
+          ref={panelRef}
+          id="course-panel"
+          className={`course-panel ${active.panelClass}`}
+          role="tabpanel"
+          aria-labelledby={`course-tab-${active.id}`}
+        >
           <div className="section-header course-panel-header">
             <h2>{active.title}</h2>
             {active.subtitle}
             {active.valueProp}
           </div>
-          {renderChapterGrid(active.chapters, active.gridClass)}
+          {'schedule' in active ? active.schedule : renderChapterGrid(active.chapters, active.gridClass)}
           <div className="course-detail-cta">
             <button className="btn primary" onClick={openWechatModal}>咨询课程详情</button>
           </div>
