@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import AccelerationSchedule from './AccelerationSchedule';
+import AccelerationSchedule, { AccelerationOverview } from './AccelerationSchedule';
 import './CourseDetailSection.css';
 // Import the WeChat QR code image
 import wechatQrImage from '../assets/images/wechat.jpg';
@@ -1920,15 +1920,7 @@ const CourseDetailSection: React.FC = () => {
           跟着 Go 源码追踪 RPC、TPU 和 Jito 三条投递路径，用链上记录核对到账结果。
         </p>
       ),
-      valueProp: (
-        <p className="course-detail-value-prop">
-          <span>5 个模块 · 18 讲主课</span>
-          <span>21 个专题 · 4 期拓展</span>
-          <a className="course-materials-link" href="https://web-production-b7326e11.up.railway.app/projects/tx-acceleration/docs/project-home/">
-            学员登录，查看讲义与实验
-          </a>
-        </p>
-      ),
+      valueProp: <AccelerationOverview />,
       schedule: <AccelerationSchedule />,
     },
     {

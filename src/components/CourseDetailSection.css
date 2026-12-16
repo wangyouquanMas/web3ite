@@ -1213,6 +1213,15 @@
   margin-top: 0.5rem;
   padding-left: 1.3rem;
 }
+.tx-acceleration-course-grid li a {
+  text-decoration: underline;
+  text-decoration-color: rgba(94, 234, 212, 0.5);
+  text-underline-offset: 0.22em;
+}
+.tx-acceleration-course-grid li a:hover,
+.tx-acceleration-course-grid li a:focus-visible {
+  color: #5eead4;
+}
 .course-tab--pumpfun.active {
   background: linear-gradient(90deg, #14F195, #2dd4bf);
   box-shadow: 0 6px 18px rgba(20, 241, 149, 0.3);

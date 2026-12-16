@@ -1,5 +1,7 @@
 import React from 'react';
 
+const materialsUrl = 'https://web-production-b7326e11.up.railway.app/projects/tx-acceleration/docs/';
+
 // Keep the module order and lesson numbers aligned with tx-acceleration/docs/00-project-home.md.
 const modules = [
   {
@@ -12,8 +14,8 @@ const modules = [
       '亲手提交第一笔加速交易',
     ],
     topics: [
-      '哪一笔转账先成功',
-      '用三个编号串起一笔请求',
+      { id: 'delivery-clock', title: '哪一笔转账先成功' },
+      { id: 'trace-identifiers', title: '用三个编号串起一笔请求' },
     ],
   },
   {
@@ -26,10 +28,10 @@ const modules = [
       '系统如何决定交易走哪条路',
     ],
     topics: [
-      '超时以后该等、重发还是重新签名',
-      '谁决定请求能不能进入网关',
-      '网关怎样去重并处理队列已满',
-      '一条消息由谁接、丢了怎么办',
+      { id: 'expiry-retry', title: '超时以后该等、重发还是重新签名' },
+      { id: 'proxy-admission', title: '谁决定请求能不能进入网关' },
+      { id: 'gateway-queue', title: '网关怎样去重并处理队列已满' },
+      { id: 'dispatch-ack', title: '一条消息由谁接、丢了怎么办' },
     ],
   },
   {
@@ -44,13 +46,13 @@ const modules = [
       '项目如何实现 Jito 交易加速',
     ],
     topics: [
-      '同一笔转账为什么能发给两个入口',
-      '怎样选择发送入口并处理故障',
-      '怎样把交易送到当班出块者',
-      '出块者轮换时怎样复用连接',
-      '质押权重、优先费与小费各管哪一步',
-      '怎样把小费装进交易包',
-      '交易包已受理但结果没送到怎么办',
+      { id: 'rpc-fanout', title: '同一笔转账为什么能发给两个入口' },
+      { id: 'rpc-endpoint-pool', title: '怎样选择发送入口并处理故障' },
+      { id: 'leader-schedule', title: '怎样把交易送到当班出块者' },
+      { id: 'quic-connection-reuse', title: '出块者轮换时怎样复用连接' },
+      { id: 'stake-fee-tip', title: '质押权重、优先费与小费各管哪一步' },
+      { id: 'pack-service-tip', title: '怎样把小费装进交易包' },
+      { id: 'bundle-notification-retry', title: '交易包已受理但结果没送到怎么办' },
     ],
   },
   {
@@ -63,10 +65,10 @@ const modules = [
       '如何证明交易加速真的有效',
     ],
     topics: [
-      '同一个事件到两次怎样只记一笔账',
-      '拿到交易包编号以后查什么',
-      '交易包状态和用户转账怎样对账',
-      '怎样证明加速真的有效',
+      { id: 'idempotent-ledger', title: '同一个事件到两次怎样只记一笔账' },
+      { id: 'bundle-id', title: '拿到交易包编号以后查什么' },
+      { id: 'reconcile-payment', title: '交易包状态和用户转账怎样对账' },
+      { id: 'measure-delivery', title: '怎样证明加速真的有效' },
     ],
   },
   {
@@ -80,10 +82,10 @@ const modules = [
       '从零部署与排查一套交易加速系统',
     ],
     topics: [
-      '怎样发现公开可用的验证者节点',
-      '订阅断线后怎样把漏掉的记录补回来',
-      '同槽并列时怎样读平台测速榜',
-      '全链路实战，查清这笔钱是否到账',
+      { id: 'validator-discovery', title: '怎样发现公开可用的验证者节点' },
+      { id: 'subscription-backfill', title: '订阅断线后怎样把漏掉的记录补回来' },
+      { id: 'slot-ranking', title: '同槽并列时怎样读平台测速榜' },
+      { id: 'payment-incident', title: '全链路实战，查清这笔钱是否到账' },
     ],
   },
 ];
@@ -94,6 +96,16 @@ const extensions = [
   '同一笔签名交易能重发多久？',
   'SWQoS 如何分配交易接收容量？',
 ];
+
+export const AccelerationOverview: React.FC = () => (
+  <p className="course-detail-value-prop">
+    <span>{modules.length} 个模块 · {modules.flatMap(section => section.lessons).length} 讲主课</span>
+    <span>{modules.flatMap(section => section.topics).length} 个专题 · {extensions.length} 期拓展</span>
+    <a className="course-materials-link" href={`${materialsUrl}project-home/`}>
+      学员入口 · 专题讲义与 15 个 Go 实验
+    </a>
+  </p>
+);
 
 const AccelerationSchedule: React.FC = () => (
   <div className="course-detail-grid tx-acceleration-course-grid">
@@ -111,7 +123,11 @@ const AccelerationSchedule: React.FC = () => (
         <details>
           <summary>配套专题（{section.topics.length}）</summary>
           <ul>
-            {section.topics.map(topic => <li key={topic}>{topic}</li>)}
+            {section.topics.map(topic => (
+              <li key={topic.id}>
+                <a href={`${materialsUrl}${topic.id}/`}>{topic.title}</a>
+              </li>
+            ))}
           </ul>
         </details>
       </section>
