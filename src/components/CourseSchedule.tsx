@@ -140,7 +140,7 @@ const CourseSchedule: React.FC = () => {
     },
     {
       id: 5,
-      name: '1v1 vip班',
+      name: '1V1 保就业班',
       category: '1V1',
       price: 30000,
       currency: '人民币',
